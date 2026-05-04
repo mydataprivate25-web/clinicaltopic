@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endo–Perio Quick Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0d1117;color:#e6edf3;font-size:13px;line-height:1.45}
+.page{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+
+/* Header */
+.header{background:linear-gradient(135deg,#1c2a3a,#0f1e2e);border:1px solid #30363d;border-radius:12px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;gap:16px}
+.header-icon{font-size:2.2rem}
+.header h1{font-size:1.3rem;font-weight:800;background:linear-gradient(90deg,#58a6ff,#79c0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.header p{font-size:0.72rem;color:#8b949e;margin-top:3px}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:0.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+.tag-endo{background:rgba(88,166,255,.15);color:#58a6ff;border:1px solid rgba(88,166,255,.3)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid-full{grid-column:1/-1}
+
+/* Cards */
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px}
+.card.blue::before{background:#58a6ff}
+.card.green::before{background:#3fb950}
+.card.orange::before{background:#d29922}
+.card.red::before{background:#f85149}
+.card.purple::before{background:#bc8cff}
+.card.teal::before{background:#39d353}
+.card.cyan::before{background:#56d364}
+
+.card-title{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.card.blue .card-title{color:#58a6ff}
+.card.green .card-title{color:#3fb950}
+.card.orange .card-title{color:#d29922}
+.card.red .card-title{color:#f85149}
+.card.purple .card-title{color:#bc8cff}
+.card.teal .card-title{color:#39d353}
+.card.cyan .card-title{color:#56d364}
+
+/* Row items */
+.row{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #21262d}
+.row:last-child{border-bottom:none;padding-bottom:0}
+.row-icon{font-size:1rem;flex-shrink:0;line-height:1.3}
+.row-content{}
+.row-label{font-size:0.7rem;font-weight:600;color:#c9d1d9;display:block}
+.row-sub{font-size:0.65rem;color:#8b949e;margin-top:1px}
+
+/* Decision pills */
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{padding:3px 10px;border-radius:20px;font-size:0.62rem;font-weight:600}
+.pill-yes{background:rgba(63,185,80,.18);color:#3fb950;border:1px solid rgba(63,185,80,.35)}
+.pill-no{background:rgba(248,81,73,.18);color:#f85149;border:1px solid rgba(248,81,73,.35)}
+.pill-warn{background:rgba(210,153,34,.18);color:#d29922;border:1px solid rgba(210,153,34,.35)}
+.pill-neutral{background:rgba(88,166,255,.12);color:#58a6ff;border:1px solid rgba(88,166,255,.3)}
+
+/* Steps */
+.step-list{counter-reset:step;list-style:none}
+.step-list li{counter-increment:step;display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #21262d}
+.step-list li:last-child{border-bottom:none}
+.step-num{min-width:20px;height:20px;border-radius:50%;background:#1c2a3a;border:1px solid #30363d;color:#58a6ff;font-size:0.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:0.68rem;color:#c9d1d9}
+.step-sub{font-size:0.62rem;color:#8b949e;margin-top:2px}
+
+/* Alert */
+.alert{padding:8px 12px;border-radius:8px;font-size:0.68rem;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.alert-warn{background:rgba(210,153,34,.12);border:1px solid rgba(210,153,34,.3);color:#d29922}
+.alert-danger{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.3);color:#f85149}
+.alert-ok{background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.3);color:#3fb950}
+
+/* Compare table */
+.ctable{width:100%;border-collapse:collapse;font-size:0.65rem;margin-top:6px}
+.ctable th{background:#1c2a3a;color:#8b949e;font-weight:600;padding:5px 8px;text-align:left;border-bottom:1px solid #30363d;font-size:0.62rem;text-transform:uppercase}
+.ctable td{padding:5px 8px;border-bottom:1px solid #21262d;color:#c9d1d9;vertical-align:top}
+.ctable tr:last-child td{border-bottom:none}
+
+/* Footer */
+.footer{margin-top:16px;text-align:center;font-size:0.58rem;color:#484f58;border-top:1px solid #21262d;padding-top:10px}
+.section-label{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#484f58;margin:16px 0 8px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- Header -->
+<div class="header">
+  <div class="header-icon">🦷</div>
+  <div>
+    <h1>Endo–Perio Quick Reference</h1>
+    <p>Mandibular molar · Necrotic pulp · Secondary periodontal involvement · Clinical Decision Guide</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+      <span class="tag tag-endo">ESE S3 2023</span>
+      <span class="tag tag-endo">AAE Guidelines</span>
+      <span class="tag tag-endo">ADA Antibiotics 2019</span>
+    </div>
+  </div>
+</div>
+
+<!-- ROW 1 -->
+<div class="section-label">🔬 Diagnosis</div>
+<div class="grid">
+
+  <!-- Dx -->
+  <div class="card blue">
+    <div class="card-title">🔍 Dx: Primary Endo + 2° Perio</div>
+    <div class="row"><span class="row-icon">✅</span><div class="row-content"><span class="row-label">EPT negative</span><span class="row-sub">Confirms pulp necrosis</span></div></div>
+    <div class="row"><span class="row-icon">💦</span><div class="row-content"><span class="row-label">Pus from distal canal</span><span class="row-sub">Pathognomonic of endodontic origin</span></div></div>
+    <div class="row"><span class="row-icon">📐</span><div class="row-content"><span class="row-label">7mm pocket — secondary spread</span><span class="row-sub">Not independent periodontal disease</span></div></div>
+    <div class="row"><span class="row-icon">🦴</span><div class="row-content"><span class="row-label">Crestal bone ≈ normal on X-ray</span><span class="row-sub">Consistent with acute endo presentation</span></div></div>
+  </div>
+
+  <!-- Must-not-miss -->
+  <div class="card red">
+    <div class="card-title">⚠️ Must-Not-Miss DDx</div>
+    <div class="row"><span class="row-icon">🪨</span><div class="row-content"><span class="row-label">Vertical Root Fracture</span><span class="row-sub">Isolated pocket, no prior RCT → CBCT if suspected</span></div></div>
+    <div class="row"><span class="row-icon">🌀</span><div class="row-content"><span class="row-label">True combined EPL</span><span class="row-sub">Diagnosed only after endo healing at 3–6 months</span></div></div>
+    <div class="row"><span class="row-icon">🔵</span><div class="row-content"><span class="row-label">Radicular cyst</span><span class="row-sub">Persistent exudate (weeping canal) despite RCT</span></div></div>
+    <div class="row"><span class="row-icon">🦠</span><div class="row-content"><span class="row-label">Primary perio abscess</span><span class="row-sub">Against: EPT negative + pus from canal</span></div></div>
+  </div>
+</div>
+
+<!-- ROW 2: Treatment -->
+<div class="section-label">🧼 Endodontic Treatment</div>
+<div class="grid">
+
+  <!-- Irrigation -->
+  <div class="card green">
+    <div class="card-title">💧 Irrigation Sequence</div>
+    <ul class="step-list">
+      <li><div class="step-num">1</div><div><div class="step-text">NaOCl 2.5–3% between every file — 1–2 mL/canal</div></div></li>
+      <li><div class="step-num">2</div><div><div class="step-text">Post-shaping: NaOCl 5 mL/canal · PUI × 3 × 20 sec (refresh each cycle)</div></div></li>
+      <li><div class="step-num">3</div><div><div class="step-text">EDTA 17% liquid — 3 mL/canal · 60 sec passive</div><div class="step-sub">Gel on files ≠ substitute for liquid flush</div></div></li>
+      <li><div class="step-num">4</div><div><div class="step-text">Final NaOCl 3 mL/canal · PUI × 3 × 20 sec</div></div></li>
+      <li><div class="step-num">5</div><div><div class="step-text">Paper point test → decide Ca(OH)₂ or Cavit</div></div></li>
+    </ul>
+    <div class="alert alert-warn" style="margin-top:8px">⚡ Do NOT mix EDTA + CHX directly — toxic precipitate</div>
+  </div>
+
+  <!-- Paper Point -->
+  <div class="card orange">
+    <div class="card-title">📄 Paper Point Protocol</div>
+    <ul class="step-list">
+      <li><div class="step-num">A</div><div><div class="step-text">Aspirate chamber + canal</div></div></li>
+      <li><div class="step-num">B</div><div><div class="step-text">1st PP — 5–10 sec → DISCARD (blank run)</div><div class="step-sub">Removes residual irrigant — do not read</div></div></li>
+      <li><div class="step-num">C</div><div><div class="step-text">2nd PP — 30–60 sec → READ result</div></div></li>
+      <li><div class="step-num">D</div><div><div class="step-text">If uncertain → 3rd PP to confirm</div></div></li>
+    </ul>
+    <div class="pill-row">
+      <span class="pill pill-yes">Apical moist only → Ca(OH)₂ ✅</span>
+      <span class="pill pill-no">Soaking wet mid-canal → irrigate more</span>
+    </div>
+    <table class="ctable" style="margin-top:8px">
+      <tr><th>Sign</th><th>Irrigant</th><th>Exudate</th></tr>
+      <tr><td>Wet length</td><td>Full length, fast</td><td>Apical 1–2mm</td></tr>
+      <tr><td>Across repeats</td><td>Decreases</td><td>Persists</td></tr>
+      <tr><td>Color</td><td>Clear</td><td>Turbid / yellow</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ROW 3: Ca(OH)2 + Dressing -->
+<div class="section-label">🧴 Intracanal Medication</div>
+<div class="grid-3">
+
+  <div class="card purple">
+    <div class="card-title">✅ Place Ca(OH)₂ now</div>
+    <div class="row"><span class="row-icon">💧</span><div class="row-content"><span class="row-label">Apical moisture only (2nd PP)</span></div></div>
+    <div class="row"><span class="row-icon">📉</span><div class="row-content"><span class="row-label">Pus flow clearly reduced</span></div></div>
+    <div class="row"><span class="row-icon">😌</span><div class="row-content"><span class="row-label">Pt reports pressure relief</span></div></div>
+    <div style="margin-top:8px;font-size:0.62rem;color:#8b949e">→ Ca(OH)₂ + Cavit 3–4mm · Return 1–4 weeks</div>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">⏳ Interim: Cotton + Cavit</div>
+    <div class="row"><span class="row-icon">💦</span><div class="row-content"><span class="row-label">Pus still freely draining</span></div></div>
+    <div class="row"><span class="row-icon">⏱️</span><div class="row-content"><span class="row-label">Use only if needed — max 48–72h</span></div></div>
+    <div class="row"><span class="row-icon">🚫</span><div class="row-content"><span class="row-label">NOT open drainage</span></div></div>
+    <div class="alert alert-warn" style="margin-top:6px">Return promptly — irrigate + place Ca(OH)₂</div>
+  </div>
+
+  <div class="card red">
+    <div class="card-title">🚫 Do NOT close if…</div>
+    <div class="row"><span class="row-icon">❓</span><div class="row-content"><span class="row-label">WL not confirmed</span></div></div>
+    <div class="row"><span class="row-icon">📏</span><div class="row-content"><span class="row-label">Open apex unverified</span></div></div>
+    <div class="row"><span class="row-icon">🦠</span><div class="row-content"><span class="row-label">Uncontrolled free purulence</span></div></div>
+    <div class="row"><span class="row-icon">💉</span><div class="row-content"><span class="row-label">No rubber dam isolation</span></div></div>
+  </div>
+</div>
+
+<!-- ROW 4: Obturate + Weeping -->
+<div class="section-label">🦷 Obturation Decision</div>
+<div class="grid">
+  <div class="card teal">
+    <div class="card-title">✅ Ready to Obturate</div>
+    <div class="row"><span class="row-icon">🌵</span><div class="row-content"><span class="row-label">PP completely dry × 2</span></div></div>
+    <div class="row"><span class="row-icon">😐</span><div class="row-content"><span class="row-label">No spontaneous pain / percussion mild</span></div></div>
+    <div class="row"><span class="row-icon">📍</span><div class="row-content"><span class="row-label">No sinus tract draining</span></div></div>
+    <div class="row"><span class="row-icon">🔬</span><div class="row-content"><span class="row-label">Ca(OH)₂ duration ≥1 week (ideally 2–4 wks)</span></div></div>
+    <div class="alert alert-ok" style="margin-top:6px">Single visit acceptable if above met at V1</div>
+  </div>
+
+  <div class="card red">
+    <div class="card-title">💧 Weeping Canal Algorithm</div>
+    <ul class="step-list">
+      <li><div class="step-num">1</div><div><div class="step-text">Change Ca(OH)₂ → 4 weeks</div></div></li>
+      <li><div class="step-num">2</div><div><div class="step-text">Still wet → Repeat + consider CHX gel</div></div></li>
+      <li><div class="step-num">3</div><div><div class="step-text">After ≥3 cycles still wet → CBCT</div><div class="step-sub">Rule out: VRF · Perforation · Cyst · DM / immunosuppression</div></div></li>
+    </ul>
+    <div class="alert alert-danger" style="margin-top:6px">🔴 Persistent exudate = diagnosis incomplete</div>
+  </div>
+</div>
+
+<!-- ROW 5: Antibiotics + Analgesia + Perio -->
+<div class="section-label">💊 Antibiotics · Analgesia · Perio Goals</div>
+<div class="grid-3">
+
+  <div class="card red">
+    <div class="card-title">💊 Antibiotics (ADA 2019)</div>
+    <div class="row"><span class="row-icon">🚫</span><div class="row-content"><span class="row-label">NOT for localized abscess</span><span class="row-sub">When RCT/drainage performed</span></div></div>
+    <div class="row"><span class="row-icon">✅</span><div class="row-content"><span class="row-label">Indicate only if:</span><span class="row-sub">Fever · Cellulitis · Trismus · Lymphadenopathy · Immunocompromised</span></div></div>
+    <div class="row"><span class="row-icon">💊</span><div class="row-content"><span class="row-label">If needed: Amoxicillin 500mg TID × 5d</span><span class="row-sub">Augmentin 625mg BD also acceptable</span></div></div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">🩹 Analgesia</div>
+    <div class="row"><span class="row-icon">⭐</span><div class="row-content"><span class="row-label">Ibuprofen 400mg + Paracetamol 1g</span><span class="row-sub">Alternating q4–6h — synergistic, superior to opioids for dental pain</span></div></div>
+    <div class="row"><span class="row-icon">⏱️</span><div class="row-content"><span class="row-label">3-day course typical</span><span class="row-sub">Give first dose before anesthesia wears off</span></div></div>
+    <div class="row"><span class="row-icon">⚠️</span><div class="row-content"><span class="row-label">Check NSAID contraindications</span><span class="row-sub">PUD · CKD · NSAID allergy</span></div></div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">🌿 Perio Goals</div>
+    <div class="row"><span class="row-icon">⏳</span><div class="row-content"><span class="row-label">Do NOT treat perio first</span><span class="row-sub">Wait 3–6 months post-obturation</span></div></div>
+    <div class="row"><span class="row-icon">📏</span><div class="row-content"><span class="row-label">Target: pocket ≤4mm · BOP &lt;10%</span></div></div>
+    <div class="row"><span class="row-icon">🔄</span><div class="row-content"><span class="row-label">Residual pocket after endo → SRP</span><span class="row-sub">Then assess for regeneration</span></div></div>
+    <div class="row"><span class="row-icon">🚬</span><div class="row-content"><span class="row-label">Smoking cessation counselling</span><span class="row-sub">↓40–50% healing capacity</span></div></div>
+  </div>
+</div>
+
+<!-- ROW 6: Mobility + Prosth -->
+<div class="section-label">🔩 Mobility & Prosthodontics</div>
+<div class="grid">
+  <div class="card orange">
+    <div class="card-title">📊 Mobility — Causes & Reversibility</div>
+    <table class="ctable">
+      <tr><th>Cause</th><th>Reversible?</th></tr>
+      <tr><td>🔥 Inflammatory PDL widening</td><td><span class="pill pill-yes" style="padding:2px 6px">Yes</span></td></tr>
+      <tr><td>🦴 Secondary bone loss</td><td><span class="pill pill-warn" style="padding:2px 6px">Partial</span></td></tr>
+      <tr><td>🔀 Furcation involvement</td><td><span class="pill pill-warn" style="padding:2px 6px">Partial</span></td></tr>
+      <tr><td>⚡ Occlusal overload</td><td><span class="pill pill-yes" style="padding:2px 6px">Yes — adjust</span></td></tr>
+      <tr><td>💥 Abscess pressure</td><td><span class="pill pill-yes" style="padding:2px 6px">Yes — drainage</span></td></tr>
+    </table>
+    <div class="alert alert-ok" style="margin-top:8px">💡 Occlusal adjustment: low-cost, high-impact — do it early</div>
+  </div>
+
+  <div class="card purple">
+    <div class="card-title">🔩 Prosthodontic Strategy (RPD Abutment)</div>
+    <div class="row"><span class="row-icon">👑</span><div class="row-content"><span class="row-label">Retrofit crown (no remake of framework)</span><span class="row-sub">Index existing clasp → analog or CAD/CAM guided crown design</span></div></div>
+    <div class="row"><span class="row-icon">⚖️</span><div class="row-content"><span class="row-label">"Treat endo + no crown, extract later"</span><span class="row-sub">Acceptable if poor prognosis — but plan extraction proactively with prosthodontic strategy in place</span></div></div>
+    <div class="row"><span class="row-icon">🎯</span><div class="row-content"><span class="row-label">Decision framework</span></div></div>
+    <div class="pill-row">
+      <span class="pill pill-yes">Endo → evaluate at 6mo → crown if stable</span>
+      <span class="pill pill-warn">Or plan immediate implant/RPD modification</span>
+    </div>
+  </div>
+</div>
+
+<!-- Evidence legend -->
+<div class="section-label">📚 Evidence Levels</div>
+<div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px">
+  <div style="display:flex;align-items:center;gap:6px;font-size:0.65rem;color:#c9d1d9"><span style="background:#3fb950;width:10px;height:10px;border-radius:50%;display:inline-block"></span> Level I — SR/RCT</div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:0.65rem;color:#c9d1d9"><span style="background:#d29922;width:10px;height:10px;border-radius:50%;display:inline-block"></span> Level II — Cohort/Case-control</div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:0.65rem;color:#c9d1d9"><span style="background:#f85149;width:10px;height:10px;border-radius:50%;display:inline-block"></span> Level III — Expert consensus only</div>
+  <div style="margin-left:auto;font-size:0.62rem;color:#484f58">Note: Paper point test, Ca(OH)₂ timing, weeping canal thresholds = Level III</div>
+</div>
+
+<div class="footer">ESE S3 Guidelines 2023 · AAE Diagnosis Guidelines · ADA Antibiotic Guidelines 2019 · Sathorn et al. IEJ 2007 · Expert consensus on endo–perio lesions 2024</div>
+
+</div>
+</body>
+</html>
